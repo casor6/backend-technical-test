@@ -1,8 +1,9 @@
 import { Course, RegisterCourse } from "@/types/course";
 import { CourseModel } from "../models/course.mongo.model";
 import { UserModel } from "../models/user.mongo.model";
+import { ICourseRepository } from "../types/course";
 
-export class CourseMongoRepository {
+export class CourseMongoRepository implements ICourseRepository {
     async findAll() {
         return CourseModel.find().populate('users', 'name lastName email')
     }

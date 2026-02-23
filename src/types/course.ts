@@ -26,3 +26,11 @@ export const RegisterCourseSchema = z.object({
     name: z.string(),
     lastName: z.string()
 })
+
+export interface ICourseRepository {
+    findAll(): Promise<Course[]>;
+    findById(id: string): Promise<Course | null>;
+    create(course: Course): Promise<Course>;
+    update(id: string, course: Course): Promise<any>;
+    registerUser(id: string, user: RegisterCourse): Promise<any>;
+}
