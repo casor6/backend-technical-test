@@ -31,7 +31,7 @@ export class TeacherService {
         if (!teacherFound) {
             throw createAppError('Teacher not found', '404', 404);
         }
-        this.teacherRepository.update(id, teacher);
+        await this.teacherRepository.update(id, teacher);
     }
 
     async updateStatus(id: string, status: UpdateTeacherDto['status']): Promise<void> {
